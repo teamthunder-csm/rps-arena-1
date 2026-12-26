@@ -1,0 +1,442 @@
+x
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080a12" />
+
+  <title>RPS ARENA | Enter the Battle</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="background-glow"></div>
+  <div id="scene-container"></div>
+
+  <main class="landing-page">
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+      <a class="logo" href="#">
+        <span class="logo-symbol">R</span>
+        <span>RPS <strong>ARENA</strong></span>
+      </a>
+
+      <div class="nav-status">
+        <span class="status-dot"></span>
+        MULTIPLAYER ARENA
+      </div>
+    </nav>
+
+    <!-- LANDING SCREEN -->
+    <section class="hero" id="home-screen">
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          <span></span>
+          THE ULTIMATE BATTLE BEGINS
+        </div>
+
+        <h1>
+          ROCK.
+          <span>PAPER.</span>
+          SCISSORS.
+        </h1>
+
+        <p class="hero-description">
+          Three choices. Two players. One champion.
+          Challenge your opponent in the ultimate real-time battle.
+        </p>
+
+        <div class="hero-actions">
+
+          <button class="primary-button" id="create-room">
+            CREATE ROOM <span>↗</span>
+          </button>
+
+          <button class="secondary-button" id="join-room">
+            JOIN ROOM <span>→</span>
+          </button>
+
+        </div>
+
+        <div class="hero-footer">
+
+          <div class="footer-item">
+            <strong>02</strong>
+            <span>PLAYERS</span>
+          </div>
+
+          <div class="footer-divider"></div>
+
+          <div class="footer-item">
+            <strong>05</strong>
+            <span>WINNING POINTS</span>
+          </div>
+
+          <div class="footer-divider"></div>
+
+          <div class="footer-item">
+            <strong>∞</strong>
+            <span>COMPETITION</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="scene-label">
+        <span class="scene-line"></span>
+        <span>CHOOSE YOUR WEAPON</span>
+      </div>
+
+    </section>
+
+    <!-- PLAYER NAME SCREEN -->
+    <section class="room-screen hidden" id="name-screen">
+
+      <div class="room-card">
+
+        <span class="screen-tag">PLAYER REGISTRATION</span>
+
+        <h2>ENTER THE <span>ARENA</span></h2>
+
+        <p>Choose your player name before entering battle.</p>
+
+        <input
+          type="text"
+          id="player-name"
+          maxlength="18"
+          placeholder="Enter your player name"
+          autocomplete="off"
+        />
+
+        <p class="error-message" id="name-error"></p>
+
+        <button class="primary-button full-button" id="continue-button">
+          CONTINUE <span>→</span>
+        </button>
+
+        <button class="back-button" id="back-home">
+          ← BACK TO HOME
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- ROOM OPTIONS SCREEN -->
+    <section class="room-screen hidden" id="room-options-screen">
+
+      <div class="room-card">
+
+        <span class="screen-tag">BATTLE CONFIGURATION</span>
+
+        <h2>READY FOR <span>BATTLE?</span></h2>
+
+        <p>Choose how you want to enter the arena.</p>
+
+        <button class="primary-button full-button" id="create-final">
+          CREATE NEW ROOM <span>↗</span>
+        </button>
+
+        <button class="secondary-button full-button" id="join-final">
+          JOIN EXISTING ROOM <span>→</span>
+        </button>
+
+        <button class="back-button" id="back-name">
+          ← BACK
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- JOIN ROOM SCREEN -->
+    <section class="room-screen hidden" id="join-screen">
+
+      <div class="room-card">
+
+        <span class="screen-tag">JOIN BATTLE</span>
+
+        <h2>ENTER ROOM <span>CODE</span></h2>
+
+        <p>Ask your opponent for their room ID.</p>
+
+        <input
+          type="text"
+          id="room-code"
+          maxlength="6"
+          placeholder="ROOM ID"
+          autocomplete="off"
+        />
+
+        <p class="error-message" id="join-error"></p>
+
+        <button class="primary-button full-button" id="join-confirm">
+          JOIN ARENA <span>→</span>
+        </button>
+
+        <button class="back-button" id="back-options">
+          ← BACK
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- WAITING ROOM SCREEN -->
+    <section class="room-screen hidden" id="waiting-screen">
+
+      <div class="room-card waiting-card">
+
+        <span class="screen-tag">YOUR BATTLE ROOM</span>
+
+        <h2>WAITING FOR <span>OPPONENT</span></h2>
+
+        <p>Share this room code with your opponent.</p>
+
+        <div class="room-code-display">
+          <strong id="display-room-code">------</strong>
+          <button id="copy-code">COPY</button>
+        </div>
+
+        <div class="player-slots">
+
+          <div class="player-slot">
+
+            <span class="player-indicator"></span>
+
+            <div>
+              <strong id="host-player">Player 1</strong>
+              <small>HOST</small>
+            </div>
+
+            <span class="joined-label">JOINED</span>
+
+          </div>
+
+          <div class="player-slot">
+
+            <span class="player-indicator waiting-indicator"></span>
+
+            <div>
+              <strong id="guest-player">Waiting...</strong>
+              <small>PLAYER 2</small>
+            </div>
+
+            <span class="waiting-label">WAITING</span>
+
+          </div>
+
+        </div>
+
+        <p class="waiting-message" id="waiting-message">
+          Waiting for another player to join...
+        </p>
+
+        <div class="game-start-area">
+
+          <button id="start-game-button" class="primary-button hidden">
+            START GAME
+          </button>
+
+          <button id="leave-room-button" class="leave-button">
+            LEAVE ROOM
+          </button>
+
+          <p id="guest-waiting-message" class="hidden">
+            Waiting for the host to start the game...
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- NEW: BATTLE ARENA SCREEN          -->
+    <!-- ================================= -->
+
+    <section class="battle-screen hidden" id="battle-screen">
+
+      <div class="battle-container">
+
+        <!-- BATTLE HEADER -->
+        <div class="battle-header">
+
+          <div>
+            <span class="screen-tag">LIVE MULTIPLAYER MATCH</span>
+            <h2>THE <span>BATTLE</span> BEGINS</h2>
+          </div>
+
+          <div class="round-display">
+            <small>ROUND</small>
+            <strong id="round-number">01</strong>
+          </div>
+
+        </div>
+
+        <!-- SCOREBOARD -->
+        <div class="scoreboard">
+
+          <div class="score-player">
+
+            <span class="score-role">PLAYER 01 · HOST</span>
+
+            <strong id="battle-host-name">HOST</strong>
+
+            <div class="score-value" id="host-score">0</div>
+
+          </div>
+
+          <div class="score-divider">
+            <span>VS</span>
+          </div>
+
+          <div class="score-player">
+
+            <span class="score-role">PLAYER 02 · GUEST</span>
+
+            <strong id="battle-guest-name">GUEST</strong>
+
+            <div class="score-value" id="guest-score">0</div>
+
+          </div>
+
+        </div>
+
+        <!-- BATTLE STATUS -->
+        <div class="battle-status" id="battle-status">
+          CHOOSE YOUR MOVE
+        </div>
+
+        <!-- PLAYER CHOICES -->
+        <div class="choice-area">
+
+          <p class="choice-instruction">
+            SELECT YOUR WEAPON
+          </p>
+
+          <div class="choice-grid">
+
+            <button
+              class="choice-card"
+              id="rock-choice"
+              data-choice="rock"
+            >
+              <span class="choice-emoji">✊</span>
+              <strong>ROCK</strong>
+              <small>THE POWER MOVE</small>
+            </button>
+
+            <button
+              class="choice-card"
+              id="paper-choice"
+              data-choice="paper"
+            >
+              <span class="choice-emoji">✋</span>
+              <strong>PAPER</strong>
+              <small>THE DEFENDER</small>
+            </button>
+
+            <button
+              class="choice-card"
+              id="scissors-choice"
+              data-choice="scissors"
+            >
+              <span class="choice-emoji">✌️</span>
+              <strong>SCISSORS</strong>
+              <small>THE STRIKER</small>
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- CHOICE CONFIRMATION -->
+        <div class="choice-confirmation hidden" id="choice-confirmation">
+
+          <span>YOUR MOVE</span>
+
+          <strong id="selected-choice-display">ROCK</strong>
+
+          <p>Your choice is locked. Waiting for your opponent...</p>
+
+        </div>
+
+        <!-- ROUND RESULT -->
+        <div class="round-result hidden" id="round-result">
+
+          <span class="screen-tag">ROUND RESULT</span>
+
+          <h2 id="round-result-title">ROUND COMPLETE</h2>
+
+          <p id="round-result-message">
+            The round result will appear here.
+          </p>
+
+          <button
+            class="primary-button hidden"
+            id="next-round-button"
+          >
+            NEXT ROUND →
+          </button>
+
+        </div>
+
+        <!-- FINAL MATCH RESULT -->
+        <div class="match-result hidden" id="match-result">
+
+          <span class="screen-tag">MATCH COMPLETED</span>
+
+          <h2 id="match-result-title">VICTORY!</h2>
+
+          <p id="match-result-message">
+            The champion has been decided.
+          </p>
+
+          <button
+            class="primary-button"
+            id="rematch-button"
+          >
+            PLAY AGAIN
+          </button>
+
+        </div>
+
+        <!-- LEAVE BATTLE -->
+        <button
+          class="leave-button battle-leave-button"
+          id="battle-leave-button"
+        >
+          LEAVE BATTLE
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="page-footer">
+
+      <span>RPS ARENA © 2026</span>
+
+      <span>STRATEGY MEETS INSTINCT</span>
+
+    </footer>
+
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+
+</body>
+</html>
